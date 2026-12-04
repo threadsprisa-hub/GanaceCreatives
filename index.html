@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ganesh Devkota Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&family=Oswald:wght@500&family=Poppins:ital,wght@1,300;1,700;1,900&family=Chakra+Petch:wght@600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, confident, Swiss studio portfolio
+   IDEA: a printed index of work, numbered and ruled
+   PICTURE: huge bold wordmarks and large sharp image blocks
+   COLOUR and TYPE: warm paper #F2F1ED, ink #0E0E0E; Inter Tight 700 display, Inter 400 body
+   LAYOUT: one long scroll, generous air, content grouped low in each section */
+:root{color-scheme:light;--bg:#F2F1ED;--ink:#0E0E0E;--mute:#6E6D69;--mute-d:#9A9994;--rule:#D3D1CB;--rule-d:#3A3A37;--ph:#DEDCD6;--ph-d:#262624}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+p{margin:0}
+.wrap{max-width:1440px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+.lbl{font-size:11px;font-weight:500;letter-spacing:.04em;text-transform:uppercase}
+.mute{color:var(--mute)}
+.dark{background:var(--ink);color:var(--bg)}
+.dark .mute{color:var(--mute-d)}
+.h{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;letter-spacing:-.055em;line-height:.88;margin:0}
+.h-xl{font-size:clamp(76px,18.5vw,290px)}
+.h-l{font-size:clamp(56px,11vw,176px)}
+.h-m{font-size:clamp(44px,6.4vw,96px)}
+.h-s{font-size:clamp(30px,3.2vw,44px);line-height:1}
+.body{max-width:420px}
+.ph{background:var(--ph);display:flex;align-items:flex-end;padding:14px;width:100%}
+.ph span{font-size:11px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.dark .ph{background:var(--ph-d)}
+.sec{padding:clamp(96px,14vh,160px) 0}
+.meta{display:flex;justify-content:space-between;gap:16px;padding-bottom:16px;border-bottom:1px solid var(--rule);margin-bottom:clamp(56px,10vh,120px)}
+.dark .meta{border-color:var(--rule-d)}
+.link{font-size:13px;font-weight:600;white-space:nowrap}
+.link:hover{opacity:.55}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:10;transform:translateY(-100%);transition:transform .35s ease;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+nav .wrap{display:flex;justify-content:center;align-items:center;gap:20px;height:56px}
+nav .links{display:flex;gap:clamp(14px,2.4vw,32px);overflow-x:auto;scrollbar-width:none}
+nav .links a{flex:none}
+nav a:hover{opacity:.55}
+nav.show{transform:none}
+@media (prefers-reduced-motion:reduce){nav{transition:none}}
+
+/* cover */
+.cover{min-height:100svh;display:grid;place-items:center;padding:24px}
+.cover-in{display:inline-flex;flex-direction:column;gap:clamp(4px,.5vw,8px);max-width:100%}
+.cover-h{margin:0;font-family:Poppins,sans-serif;font-style:italic;font-weight:900;font-size:clamp(40px,14.5vw,236px);line-height:.92;letter-spacing:-.045em;white-space:nowrap}
+.cover-row{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:0 .2em 0 .1em;font-family:Poppins,sans-serif;font-style:italic;font-size:clamp(14px,1.2vw,19px)}
+.cover-row b{font-weight:700}
+.cover-row .lt{font-weight:300}
+
+/* hero */
+.hero{min-height:calc(100svh - 56px);display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:40px}
+.hero-row{margin-top:28px;padding-top:16px;border-top:1px solid var(--ink);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;font-size:13px;font-weight:500}
+.hero-row span:last-child{text-align:right}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(40px,8vw,128px);align-items:end}
+.about .ph{aspect-ratio:3/4}
+.about-text{display:flex;flex-direction:column;gap:36px}
+.specs{border-bottom:1px solid var(--rule)}
+.specs div{display:flex;justify-content:space-between;gap:24px;padding:14px 0;border-top:1px solid var(--rule)}
+.specs b{font-size:13px;font-weight:500;text-align:right}
+
+/* two sides */
+.sides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));min-height:88vh}
+.side{padding:40px clamp(20px,4vw,56px);display:flex;flex-direction:column;justify-content:space-between;gap:120px;transition:background .3s}
+.side .top{display:flex;justify-content:space-between}
+.side .h{font-size:clamp(56px,9vw,150px)}
+.side p{margin-top:24px;font-size:15px;font-weight:500}
+.side:hover .arrow{transform:translateX(6px)}
+.arrow{display:inline-block;transition:transform .25s}
+
+/* openers */
+.opener{min-height:80vh;display:flex;flex-direction:column}
+#tech .opener{padding-bottom:clamp(24px,4vh,48px)}
+.opener .grow{flex:1}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;margin-bottom:clamp(72px,11vh,128px)}
+.item{padding-top:18px;border-top:1px solid var(--ink);display:flex;gap:24px}
+.dark .item{border-color:var(--rule-d)}
+.item strong{display:block;font-size:20px;font-weight:600;letter-spacing:-.02em;margin-bottom:6px}
+.tbd{display:block;margin-bottom:24px}
+
+/* creative side, full-width wordmark */
+.cs{border-top:1px solid var(--rule-d)}
+.cs-head{padding:clamp(24px,3vw,40px) clamp(10px,1.4vw,20px) 0}
+.cs-h{margin:0;font-family:Inter,sans-serif;font-weight:400;line-height:.8}
+.fit{display:block;white-space:nowrap;font-size:15vw;letter-spacing:-.05em;margin-left:-.03em;padding-bottom:.1em}
+.cs-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start;padding:clamp(120px,22vh,240px) clamp(20px,4vw,56px) 28px}
+.cs-item{padding-top:16px;border-top:1px solid var(--rule-d)}
+.cs-item{display:flex;align-items:baseline;gap:14px}
+.cs-item .num{font-size:13px;font-weight:500;color:var(--mute-d)}
+.cs-item strong{font-family:Inter,sans-serif;font-size:clamp(19px,1.7vw,24px);font-weight:400;letter-spacing:-.02em;line-height:1.2}
+.cs-r{text-align:right;padding-top:16px;border-top:1px solid var(--rule-d);font-size:14px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--bg)}
+.cs-img{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+
+/* photos */
+.shot{margin:0}
+.shot img{display:block;width:100%;height:auto;object-fit:cover;background:var(--ph)}
+.dark .shot img{background:var(--ph-d)}
+.shot figcaption{display:flex;justify-content:space-between;gap:16px;margin-top:12px;font-size:13px;font-weight:600}
+.shot figcaption .mute{font-weight:400}
+.about-img img{aspect-ratio:3/4}
+.gal3{display:flex;gap:16px;margin-top:40px;align-items:flex-start}
+
+.cs-cap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:20px clamp(20px,4vw,56px) clamp(120px,18vh,200px);font-size:14px;font-weight:400;color:var(--mute-d)}
+.cs-cap span:nth-child(2){text-align:center}
+.cs-cap span:last-child{text-align:right}
+
+/* tech side heading: "The Tech" spans the full width, "Side" smaller below */
+/* "The Tech" in a techy face; "side" set vertically, literally at the side */
+.tech-h{margin:0;display:flex;align-items:stretch;justify-content:flex-start;gap:.12em;color:var(--ink);line-height:.82}
+.tech-h .fit{font-family:"Chakra Petch","Inter Tight",sans-serif;font-weight:600;letter-spacing:-.035em;font-size:17vw;margin:0;padding:0}
+.side-v{writing-mode:vertical-rl;transform:rotate(180deg);font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:500;font-size:5vw;letter-spacing:.08em;line-height:1;padding-right:.35em;border-right:2px solid var(--ink);display:flex;align-items:center;justify-content:center;white-space:nowrap}
+
+/* website gallery */
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:48px;flex-wrap:wrap;margin-bottom:40px}
+.gal{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px}
+.gal .big{aspect-ratio:16/10;height:100%}
+.gal .stack{display:grid;grid-template-rows:1fr 1fr;gap:16px}
+.cap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:14px;font-size:13px;font-weight:600}
+.cap span span{font-weight:400}
+
+/* case study */
+.story{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,6vw,96px);align-items:start}
+.story-img{position:sticky;top:88px}
+.story-img img{aspect-ratio:4/5}
+.story-txt{display:flex;flex-direction:column;gap:28px}
+.lead{font-size:17px;line-height:1.6;max-width:600px}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.split div{display:flex;flex-direction:column;gap:10px}
+.split p{font-size:15px;font-weight:500;line-height:1.7}
+.story .tools{border-bottom:1px solid var(--rule)}
+.story .tools+.tools{border-top:0;margin-top:-28px}
+.case{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,6vw,96px);align-items:end}
+.case-img{max-width:300px;margin-top:12px}
+.case-img img{aspect-ratio:4/5}
+.case-l{display:flex;flex-direction:column;gap:28px}
+.rows{border-bottom:1px solid var(--rule)}
+.row{display:grid;grid-template-columns:40px 170px minmax(0,1fr);gap:16px;padding:20px 0;border-top:1px solid var(--rule)}
+.row b{font-family:"Inter Tight",sans-serif;font-weight:700}
+.row strong{font-weight:600}
+.tools{display:flex;flex-wrap:wrap;gap:20px;padding:20px 0;border-top:1px solid var(--rule)}
+
+/* craft */
+.craft{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,48px)}
+.craft-img{margin:0}
+.craft-img img{aspect-ratio:4/5}
+.craft .t{display:flex;align-items:baseline;gap:16px;margin-bottom:16px}
+.craft p{margin-bottom:16px}
+
+/* videos */
+.vids{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.6vw,40px)}
+.vc{background:#171716;border-radius:22px;padding:6px;cursor:pointer;outline:none;transition:background .4s}
+.vc:focus-visible{box-shadow:0 0 0 2px var(--bg)}
+.vm{position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#222220}
+.vm img,.vm video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.85);transform:scale(1);transition:filter .5s ease,transform .8s ease,opacity .4s}
+.vm video{object-fit:cover;background:#0b0b0b}
+.vc.live .vm img,.vc.live .vm video{filter:none;transform:scale(1.03)}
+.vc.live .vm video{transform:scale(1.02)}
+.vc h3{margin:0;padding:22px 8px 26px;font-family:Oswald,"Inter Tight",sans-serif;font-weight:500;font-size:24px;letter-spacing:.01em;text-transform:uppercase;color:#cfcfcb;transition:color .4s}
+.vc.live h3{color:var(--bg)}
+.snd{position:absolute;left:12px;bottom:12px;padding:6px 10px;border-radius:999px;background:rgba(0,0,0,.65);color:#fff;font-size:11px;font-weight:500;letter-spacing:.03em;opacity:0;transition:opacity .25s;pointer-events:none}
+.vc.needs-tap .snd{opacity:1}
+.vc.live{background:#1d1d1b}
+
+/* contact */
+.contact{min-height:100svh;display:flex;flex-direction:column}
+.contact .grow{flex:1}
+.cgrid{margin-top:56px;padding-top:18px;border-top:1px solid var(--rule-d);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.cgrid div{display:flex;flex-direction:column;gap:6px}
+.cgrid b{font-size:16px;font-weight:500;overflow-wrap:anywhere}
+.cgrid a:hover{opacity:.6}
+.foot{display:flex;justify-content:space-between;gap:16px;padding:28px 0 32px;margin-top:80px;border-top:1px solid var(--rule-d)}
+
+/* motion: sections stack over each other, media grows into place */
+body>header,body>section{position:relative;z-index:1;background:var(--bg)}
+body>section.dark{background:var(--ink)}
+@media (min-width:900px) and (prefers-reduced-motion:no-preference){
+  .stack{position:sticky;top:0;transform-origin:50% 0;will-change:transform}
+  .grow{transform-origin:50% 50%;will-change:transform}
+}
+/* motion */
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}}
+
+/* narrow */
+@media (max-width:900px){
+  .about,.case,.craft,.story{grid-template-columns:minmax(0,1fr)}
+  .story-img{position:static;max-width:460px}
+  .about .ph{max-width:460px}
+  .gal{grid-template-columns:minmax(0,1fr)}
+  .gal .stack{grid-template-columns:1fr 1fr;grid-template-rows:none}
+  .gal .stack .ph{aspect-ratio:4/3}
+  .about-img{max-width:460px}
+  .vids{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cgrid{grid-template-columns:minmax(0,1fr);row-gap:24px}
+}
+@media (max-width:600px){
+  nav .brand-yr{display:none}
+  .hero-row{grid-template-columns:minmax(0,1fr);gap:8px}
+  .hero-row span:last-child{text-align:left}
+  .sides{grid-template-columns:minmax(0,1fr);min-height:0}
+  .side{min-height:70svh}
+  .items{grid-template-columns:minmax(0,1fr);gap:24px}
+  .row{grid-template-columns:28px minmax(0,1fr)}
+  .row p{grid-column:2}
+  .vids{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .vc h3{font-size:18px;padding:16px 6px 18px}
+  .gal3{flex-direction:column}
+  .gal3 .shot{flex:none!important;width:100%}
+  .meta .lbl:nth-child(2){display:none}
+  .cs-row{grid-template-columns:minmax(0,1fr);padding-top:64px}
+  .cs-r{text-align:left}
+}
+</style>
+</head>
+<body>
+
+<!-- 01 Cover -->
+<header id="top" class="cover stack">
+  <div class="cover-in rv">
+    <h1 class="cover-h">Portfolio.</h1>
+    <div class="cover-row">
+      <span><b>Ganesh Devkota</b></span>
+      <b>2026</b>
+    </div>
+  </div>
+</header>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <div class="links lbl">
+      <a href="#about">About</a>
+      <a href="#tech">Tech</a>
+      <a href="#creative">Creative</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- 02 Introduction -->
+<section id="about" class="sec">
+  <div class="wrap">
+    <div class="about">
+      <figure class="shot rv about-img"><img src="img/moody-full.jpg" alt="Ganesh seated beside a dark leather briefcase in low, warm light" loading="lazy"></figure>
+      <div class="about-text rv">
+        <h2 class="h h-m">Ganesh<br>Devkota</h2>
+        <div class="body" style="display:flex;flex-direction:column;gap:14px">
+          <p>Hi, I’m Ganesh, a final year BSc IT student at Techspire College, Kathmandu. On the tech side, I work in website administration, managing a brand’s site through its CMS: listings, media, descriptions and prices.</p>
+          <p class="mute">On the creative side, I work on content direction for brand shoots, campaigns and promos, along with videography and editing.</p>
+        </div>
+        <div class="specs">
+          <div><span class="lbl mute">Based in</span><b>Kathmandu, Nepal</b></div>
+          <div><span class="lbl mute">Study</span><b>BSc IT, Techspire College</b></div>
+          <div><span class="lbl mute">Focus</span><b>Website administration / management</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 Two sides -->
+<section class="sides stack" aria-label="Two sides of my work">
+  <a href="#tech" class="side">
+    <div class="top lbl"><span>Tech side</span></div>
+    <div>
+      <h2 class="h">Tech<br>side</h2>
+      <p>Website Administrator <span class="arrow">→</span></p>
+    </div>
+  </a>
+  <a href="#creative" class="side dark">
+    <div class="top lbl"><span>Creative side</span></div>
+    <div>
+      <h2 class="h">Creative<br>side</h2>
+      <p>Cinematographer / Creative Direction <span class="arrow">→</span></p>
+    </div>
+  </a>
+</section>
+
+<!-- 04 The Tech Side -->
+<section id="tech" class="stack" style="border-top:1px solid var(--rule)">
+  <div class="wrap sec opener">
+    <div class="grow"></div>
+    <span class="lbl mute tbd">Behind the website</span>
+    <div class="items rv">
+      <div class="item"><span class="lbl mute">(01)</span><div><strong>Website content management</strong><span class="mute">Human Fit, May to Nov 2025</span></div></div>
+      <div class="item"><span class="lbl mute">(02)</span><div><strong>Admin panel work</strong><span class="mute">Products, prices, images and media</span></div></div>
+    </div>
+    <h2 class="tech-h rv" aria-label="The Tech Side"><span class="fit" data-side="1" data-scale="0.72">The Tech</span><span class="side-v" aria-hidden="true">side</span></h2>
+  </div>
+</section>
+
+<!-- 05 Human Fit website -->
+<section class="sec">
+  <div class="wrap">
+    <div class="head rv">
+      <h2 class="h h-m">Human Fit<br>website</h2>
+      <p class="body mute">Screenshots of the live site, showing product pages I added and kept up to date through the admin panel. About 300 to 400 products, May to Nov 2025.</p>
+    </div>
+    <figure class="shot grow">
+      <img src="img/site-products.jpg" alt="Human Fit product listing with jacket names, categories and prices in NPR" loading="lazy">
+      <figcaption><span><span class="mute">(01)</span> Product listings</span><span class="mute">Names, categories, prices</span></figcaption>
+    </figure>
+    <div class="gal3 rv">
+      <figure class="shot" style="flex:2.31 1 0"><img src="img/site-collections.jpg" alt="Human Fit collection banners for jackets and corporate bags" loading="lazy"><figcaption><span><span class="mute">(02)</span> Collections</span></figcaption></figure>
+      <figure class="shot" style="flex:1.58 1 0"><img src="img/site-mens-womens.jpg" alt="Human Fit men's and women's category banners" loading="lazy"><figcaption><span><span class="mute">(03)</span> Categories</span></figcaption></figure>
+      <figure class="shot" style="flex:1.92 1 0"><img src="img/site-customize.jpg" alt="Human Fit jacket customization pop-up with 20 percent extra offer" loading="lazy"><figcaption><span><span class="mute">(04)</span> Offer pop-up</span></figcaption></figure>
+    </div>
+    <div class="cap">
+      <span>Human Fit <span class="mute">Nepali leather brand, since 1985</span></span>
+      <a class="link" href="https://humanfitcraft.com/" target="_blank" rel="noopener">View live site ■</a>
+    </div>
+  </div>
+</section>
+
+<!-- 06 Case study -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="story">
+      <figure class="shot story-img rv"><img src="img/humanfit-post.jpg" alt="Model at a desk with a laptop and a brown Human Fit leather messenger bag" loading="lazy"></figure>
+      <div class="story-txt rv">
+        <span class="lbl mute">Case study · Human Fit</span>
+        <h2 class="h h-m">Carrying the<br>brand online</h2>
+        <p class="lead">I worked on Human Fit’s brand visual identity, and the website is where most of its sales happen. My role was to carry that same identity onto the site, so every collection, banner and product page felt like Human Fit.</p>
+        <div class="rows">
+          <div class="row"><b>A</b><strong>Brand identity</strong><p class="mute">Brought Human Fit’s look, its imagery, tone and style, onto the website, so it matched the brand’s shoots and campaigns.</p></div>
+          <div class="row"><b>B</b><strong>Collections and banners</strong><p class="mute">Chose the brand imagery and banners for each collection, such as jackets, corporate bags, men’s and women’s.</p></div>
+          <div class="row"><b>C</b><strong>Product content</strong><p class="mute">Kept about 300 to 400 listings on brand through the CMS: descriptions, prices, images and media.</p></div>
+          <div class="row"><b>D</b><strong>Brand consistency</strong><p class="mute">Checked each page on the live site after publishing, so it stayed true to the brand.</p></div>
+        </div>
+        <div class="split">
+          <div><span class="lbl mute">My part</span><p>Brand visual identity<br>Collection imagery and banners<br>Product content in the CMS</p></div>
+          <div><span class="lbl mute">Developers’ part</span><p>Website design and layout<br>Code and site build</p></div>
+        </div>
+        <div class="tools lbl"><span class="mute">Tools</span><span>CMS (admin panel)</span></div>
+        <div class="tools lbl"><span class="mute">Skills</span><span>Brand identity</span><span>Brand consistency</span><span>Product content</span><span>Working with developers</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 The Creative Side -->
+<section id="creative" class="cs dark" aria-label="The Creative Side">
+  <div class="cs-head">
+    <h2 class="cs-h"><span class="fit">creative side</span></h2>
+  </div>
+  <div class="cs-row">
+    <div class="cs-item"><span class="num">(01)</span><strong>Cinematography</strong></div>
+    <div class="cs-item"><span class="num">(02)</span><strong>Editing</strong></div>
+    <span class="cs-r">Cinematographer / Creative Direction</span>
+  </div>
+  <video class="cs-img grow" src="videos/factory.mp4" poster="img/factory-poster.jpg" muted loop playsinline autoplay preload="auto" aria-label="Human Fit factory film"></video>
+  <div class="cs-cap">
+    <span>Team project</span>
+    <span>Creative direction</span>
+    <span>2025</span>
+  </div>
+</section>
+
+<!-- 08 In the field -->
+<section class="sec dark" style="padding-top:0">
+  <div class="wrap">
+    <div class="head rv">
+      <h2 class="h h-m">In the field</h2>
+    </div>
+    <div class="craft">
+      <figure class="shot rv craft-img"><img src="img/bts-restaurant.jpg" alt="Ganesh shooting a restaurant scene with a softbox light" loading="lazy"></figure>
+      <figure class="shot rv craft-img"><img src="img/on-set.jpg" alt="Ganesh on a Human Fit shoot, camera in hand, with the crew and model" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 09 Video samples -->
+<section id="videos" class="sec dark" style="padding-top:0">
+  <div class="wrap">
+    <div class="head rv">
+      <h2 class="h h-m">Video samples</h2>
+      <p class="body mute">Hover over to play it.</p>
+    </div>
+    <div class="vids" id="vids"></div>
+  </div>
+</section>
+
+<!-- 10 Work with me -->
+<section id="contact" class="dark" style="border-top:1px solid var(--rule-d)">
+  <div class="wrap contact">
+    <div class="sec" style="padding-bottom:0;flex:1;display:flex;flex-direction:column">
+      <div class="grow"></div>
+      <h2 class="h h-l rv">Let’s work<br>together</h2>
+      <div class="cgrid rv">
+        <a href="mailto:g.ganeshdev20@gmail.com"><div><span class="lbl mute">Email</span><b>g.ganeshdev20@gmail.com</b></div></a>
+        <a href="tel:+9779864853612"><div><span class="lbl mute">Phone</span><b>+977 9864853612</b></div></a>
+        <div><span class="lbl mute">Based in</span><b>Kathmandu, Nepal</b></div>
+      </div>
+    </div>
+    <div class="foot lbl"><a href="#top" class="mute">Back to top ↑</a></div>
+  </div>
+</section>
+
+<script>
+{
+  // Video samples: add each video file later as "video" (e.g. 'videos/project-1.mp4').
+  // "poster" is the still shown in grey until hover.
+  const vids = [
+    { title: 'New Collection Drop', poster: 'img/project-1-poster.jpg', video: 'videos/project-1.mp4' },
+    { title: 'Festive Promo', poster: 'img/project-2-poster.jpg', video: 'videos/project-2.mp4' },
+    { title: 'Urban Ambassador Campaign', poster: 'img/project-3-poster.jpg', video: 'videos/project-3.mp4' },
+    { title: 'Studio Collection Shoot', poster: 'img/project-4-poster.jpg', video: 'videos/project-4.mp4' }
+  ];
+  const grid = document.getElementById('vids');
+  grid.innerHTML = vids.map((v, i) => `
+    <article class="vc rv${v.video ? ' has-video' : ''}" tabindex="0" aria-label="${v.title}, video sample">
+      <div class="vm">${v.video
+        ? `<video src="${v.video}" poster="${v.poster}" muted loop playsinline autoplay preload="auto"></video><span class="snd">Click for sound</span>`
+        : `<img src="${v.poster}" alt="" loading="lazy">`}
+      </div>
+      <h3>${v.title}</h3>
+    </article>`).join('');
+
+  const cards = [...grid.querySelectorAll('.vc')];
+  // videos always play (in grey); hover only brings the colour in
+  // hover: colour and sound on the hovered reel; leave: back to grey and muted.
+  // Browsers block sound until the visitor has clicked once on the page,
+  // so until then the reel plays silently and offers "Click for sound".
+  const on = c => {
+    cards.forEach(o => o !== c && off(o));
+    c.classList.add('live');
+    const v = c.querySelector('video');
+    if (!v) return;
+    v.muted = false;
+    const p = v.play();
+    if (p) p.then(() => c.classList.remove('needs-tap')).catch(() => {
+      v.muted = true; v.play().catch(() => {});
+      if (c.classList.contains('live')) c.classList.add('needs-tap');
+    });
+  };
+  const off = c => {
+    c.classList.remove('live', 'needs-tap');
+    const v = c.querySelector('video');
+    if (v) { v.muted = true; v.play().catch(() => {}); }
+  };
+  const playIO = new IntersectionObserver(es => es.forEach(e => {
+    const vid = e.target;
+    if (e.isIntersecting) vid.play().catch(() => {}); else vid.pause();
+  }), { threshold: 0.2 });
+  document.querySelectorAll('#vids video, video.cs-img').forEach(vid => playIO.observe(vid));
+  cards.forEach(c => {
+    c.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') on(c); });
+    c.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') off(c); });
+    // keyboard focus plays it; on touch screens a tap toggles it
+    let pt = 'mouse';
+    c.addEventListener('pointerdown', e => { pt = e.pointerType; });
+    c.addEventListener('keyup', e => { if (e.key === 'Tab') on(c); });
+    c.addEventListener('blur', () => { if (pt !== 'touch') off(c); });
+    c.addEventListener('click', () => {
+      if (pt === 'touch') c.classList.contains('live') ? off(c) : on(c);
+      else on(c);
+    });
+  });
+
+  // stacking: a pinned section shrinks and dims slightly as the next one slides over it;
+  // .grow media scale up into place as they enter the screen
+  const motionOK = matchMedia('(min-width: 900px) and (prefers-reduced-motion: no-preference)');
+  const stacks = [...document.querySelectorAll('.stack')].map(el => {
+    let n = el.nextElementSibling;
+    while (n && !/^(SECTION|HEADER)$/.test(n.tagName)) n = n.nextElementSibling;
+    return { el, next: n };
+  });
+  const grows = [...document.querySelectorAll('.grow')];
+  const clamp = v => Math.max(0, Math.min(1, v));
+  let ticking = false;
+  const frame = () => {
+    ticking = false;
+    const vh = innerHeight;
+    if (!motionOK.matches) {
+      stacks.forEach(({ el }) => { el.style.transform = ''; el.style.filter = ''; });
+      grows.forEach(g => { g.style.transform = ''; g.style.borderRadius = ''; });
+      return;
+    }
+    stacks.forEach(({ el, next }) => {
+      if (!next) return;
+      const p = clamp(1 - next.getBoundingClientRect().top / vh);
+      el.style.transform = p ? `scale(${1 - 0.06 * p})` : '';
+      el.style.filter = p ? `brightness(${1 - 0.35 * p})` : '';
+    });
+    grows.forEach(g => {
+      const r = g.getBoundingClientRect();
+      const p = clamp((vh - r.top) / (vh * 0.85));
+      g.style.transform = `scale(${0.84 + 0.16 * p})`;
+      g.style.borderRadius = `${(1 - p) * 28}px`;
+      g.style.overflow = 'hidden';
+    });
+  };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  frame();
+
+  // "Back to top": the cover is pinned (sticky), so a plain #top link has nowhere to jump; scroll the page instead
+  document.querySelectorAll('a[href="#top"]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
+  }));
+
+  // menu: hidden by default, slides in only while scrolling up
+  const navEl = document.querySelector('nav');
+  let lastY = scrollY;
+  addEventListener('scroll', () => {
+    const y = scrollY;
+    if (y < 80) navEl.classList.remove('show');
+    else if (y < lastY - 4) navEl.classList.add('show');
+    else if (y > lastY + 4) navEl.classList.remove('show');
+    if (Math.abs(y - lastY) > 4) lastY = y;
+  }, { passive: true });
+  navEl.addEventListener('focusin', () => navEl.classList.add('show'));
+  navEl.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setTimeout(() => navEl.classList.remove('show'), 50)));
+
+  // stretch "Creative" so it spans the full width in one line
+  const fitOne = el => {
+    const box = el.parentElement.parentElement;
+    let W = (box.clientWidth - parseFloat(getComputedStyle(box).paddingLeft) * 2) * (parseFloat(el.dataset.scale) || 1);
+    const side = el.dataset.side ? el.nextElementSibling : null;
+    if (side) W -= side.getBoundingClientRect().width + parseFloat(getComputedStyle(el.parentElement).columnGap || 0);
+    el.style.fontSize = '100px';
+    el.style.display = 'inline-block';
+    el.style.width = 'max-content';
+    const w = el.getBoundingClientRect().width;
+    el.style.width = '';
+    el.style.display = 'block';
+    if (w > 0) el.style.fontSize = (100 * W / w * 0.995) + 'px';
+    return parseFloat(el.style.fontSize);
+  };
+  const fitText = () => document.querySelectorAll('.fit').forEach(el => {
+    const fs = fitOne(el);
+    const side = el.dataset.side ? el.nextElementSibling : null;
+    if (side) { side.style.fontSize = (fs * 0.3) + 'px'; fitOne(el); }
+  });
+  fitText();
+  if (document.fonts) document.fonts.ready.then(fitText);
+  let lastW = 0;
+  const fitRO = new ResizeObserver(es => {
+    const w = Math.round(es[0].contentRect.width);
+    if (w !== lastW) { lastW = w; fitText(); }
+  });
+  fitRO.observe(document.querySelector('.cs-head'));
+
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('js');
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), { threshold: 0.12 });
+    document.querySelectorAll('.rv').forEach(el => io.observe(el));
+  }
+}
+</script>
+</body>
+</html>
